@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="mn" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 оны зорилго</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button id="themeBtn" title="Загвар солих">🌙</button>
+
+<div id="loginOverlay" class="overlay">
+  <div class="card" style="text-align:center;">
+    <h3 style="margin-top:0;">2027 оны зорилго</h3>
+    <p class="muted">Үргэлжлүүлэхийн тулд Google-ээр нэвтэрнэ үү.</p>
+    <button class="gbtn" id="googleBtn">
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l5.7-5.7C34.6 6 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 15.9 18.9 13 24 13c3.1 0 5.8 1.1 8 3l5.7-5.7C34.6 6 29.6 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.5 0 10.4-1.9 14.3-5.1l-6.6-5.4C29.6 35.4 26.9 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.6 5.1C9.6 39.6 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.2 4.2-4 5.5l6.6 5.4C41.5 35.7 44 30.2 44 24c0-1.3-.1-2.7-.4-3.5z"/></svg>
+      Google-ээр нэвтрэх
+    </button>
+  </div>
+</div>
+
+<div id="ageOverlay" class="overlay" style="display:none;">
+  <div class="card">
+    <h3 style="margin-top:0;">Профайл</h3>
+    <label>Насаа оруулна уу</label>
+    <input type="number" id="ageInput" min="1" max="120" placeholder="жишээ нь: 20">
+    <div style="margin-top:14px;"><button class="btn" id="ageBtn">Хадгалах</button></div>
+  </div>
+</div>
+
+<div id="addOverlay" class="overlay" style="display:none;">
+  <div class="card">
+    <h3 style="margin-top:0;">Зорилго нэмэх</h3>
+    <label>Зорилго</label>
+    <input type="text" id="goalText" placeholder="жишээ нь: Гитар сурах">
+    <label>Харагдац</label>
+    <div class="toggle" id="goalVis">
+      <button data-val="private" class="on">Хувийн</button>
+      <button data-val="public">Нийтийн</button>
+    </div>
+    <div class="row" style="margin-top:14px;">
+      <button class="btn" id="goalSaveBtn">Нэмэх</button>
+      <button class="btn secondary" id="goalCancelBtn">Болих</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <h1>🎄 2027 оны зорилго</h1>
+  <div id="userBar" style="display:none;">
+    <img id="userPhoto" src="" alt="">
+    <span id="userName"></span>
+    <button id="signOutBtn">Гарах</button>
+  </div>
+</header>
+
+<main>
+  <div class="hub" id="hub">
+    <button data-view="home" class="active">Миний зорилго</button>
+    <button data-view="browse">Бусад</button>
+    <button data-view="analytics" id="navAnalytics">Шинжилгээ</button>
+  </div>
+
+  <!-- HOME -->
+  <section id="view-home" class="view active">
+    <div class="row" style="justify-content:flex-end;margin-bottom:10px;">
+      <button class="btn secondary" id="shareBtn">Хуваалцах</button>
+    </div>
+    <div class="share-box" id="shareOut" style="display:none;"></div>
+    <div id="homeGoals"></div>
+  </section>
+
+  <!-- BROWSE -->
+  <section id="view-browse" class="view">
+    <div class="card">
+      <strong>Бүх хэрэглэгчдийн нийтийн зорилго</strong>
+    </div>
+    <div id="browseGoals"></div>
+  </section>
+
+  <!-- ANALYTICS -->
+  <section id="view-analytics" class="view">
+    <div id="analyticsBox"></div>
+  </section>
+
+  <!-- PROFILE (shared link) -->
+  <section id="view-profile" class="view">
+    <div class="card profile-head">
+      <img id="pPhoto" src="" alt="">
+      <h2 id="pName" style="margin:0;"></h2>
+      <p class="muted" id="pAge"></p>
+      <div class="row" style="justify-content:center;">
+        <span class="badge public" id="pPublicCount"></span>
+        <span class="badge private" id="pPrivateCount"></span>
+      </div>
+    </div>
+    <div class="card"><strong>Нийтийн зорилго</strong></div>
+    <div id="pGoals"></div>
+  </section>
+
+  <button id="fab" style="display:none;">+</button>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
